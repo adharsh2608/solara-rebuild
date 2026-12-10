@@ -2,3 +2,5 @@ node_modules
 dist
 
 solara-rebuild/
+.env.local
+.env.*.local

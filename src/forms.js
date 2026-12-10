@@ -2,11 +2,34 @@
 import logoUrl from './assets/cinexphere-logo-transparent.png';
 
 /**
- * Where submissions go. Leave empty until a backend exists (e.g. a form service or your own API):
- * the form then validates and shows the summary, but sends nothing and says so.
- * When set, each form POSTs JSON: { form: 'booking' | 'enquiry', ...fields }.
+ * Submissions are delivered by Web3Forms (https://web3forms.com), which emails them to the address
+ * the access key was created for. Set the key in .env.local:  WEB3FORMS_KEY=xxxxxxxx-xxxx-...
+ * (the key is designed to be public; it can only send to that one inbox). Without a key the forms
+ * still validate and show a summary, but send nothing and say so.
  */
-const ENDPOINTS = { booking: '', enquiry: '' };
+const WEB3FORMS_KEY = (import.meta.env.WEB3FORMS_KEY || '').trim();
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+const FORM_NAMES = { booking: 'Listening session request', enquiry: 'Website enquiry' };
+
+async function sendToWeb3Forms(kind, data, rows, botcheck) {
+  const payload = {
+    access_key: WEB3FORMS_KEY,
+    subject: `${FORM_NAMES[kind]}: ${data.name}${kind === 'enquiry' ? ` (${data.topic})` : ` (${data.session})`}`,
+    from_name: 'Cinexphere website',
+    replyto: data.email,
+    botcheck,
+    Form: FORM_NAMES[kind],
+  };
+  rows.forEach(([label, value]) => { payload[label] = value; });
+  payload.Consent = 'Yes, agreed to the Privacy Policy';
+  const res = await fetch(WEB3FORMS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+}
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,7 +63,6 @@ const rules = {
   ],
   enquiry: [
     ['topic', 'Topic', v => v ? '' : 'Choose what your enquiry is about.'],
-    ['message', 'Message', v => v.trim().length >= 10 ? '' : 'Tell us a little more (at least 10 characters).'],
     ['name', 'Full name', v => v.trim().length >= 2 ? '' : 'Enter your full name.'],
     ['email', 'Email', v => !v.trim() ? 'Enter your email address.' : validEmail(v) ? '' : 'Enter a valid email address, like name@example.com.'],
     ['phone', 'Phone', v => !v.trim() ? 'Enter your phone number.' : validPhone(v) ? '' : 'Enter a valid phone number.'],
@@ -88,7 +110,7 @@ function summaryRows(kind, d, form) {
     d.budget && ['Budget', d.budget], ['Name', d.name], ['Phone', d.phone], ['Email', d.email], d.notes && ['Notes', d.notes],
   ].filter(Boolean);
   const product = form.product.selectedOptions[0];
-  return [['Topic', d.topic], d.product && ['Product', product.textContent], ['Message', d.message], ['Name', d.name], ['Email', d.email], ['Phone', d.phone]].filter(Boolean);
+  return [['Topic', d.topic], d.product && ['Product', product.textContent], d.message && ['Message', d.message], ['Name', d.name], ['Email', d.email], ['Phone', d.phone]].filter(Boolean);
 }
 
 function wire(form) {
@@ -118,24 +140,27 @@ function wire(form) {
     }
     summary.hidden = true;
     const data = collect(form);
+    const botcheck = !!form.botcheck?.checked;
+    delete data.botcheck;
+    const rows = summaryRows(kind, data, form);
     const btn = form.querySelector('[type=submit]');
-    const endpoint = ENDPOINTS[kind];
     let sent = false;
-    if (endpoint) {
-      btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Sending…';
+    if (WEB3FORMS_KEY) {
+      const label = btn.innerHTML;
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending…';
       try {
-        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: kind, ...data }) });
-        if (!res.ok) throw new Error(res.status);
+        await sendToWeb3Forms(kind, data, rows, botcheck);
         sent = true;
-      } catch {
-        btn.disabled = false; btn.innerHTML = btn.dataset.label;
+      } catch (err) {
+        console.warn('Web3Forms submission failed:', err.message);
         summary.hidden = false;
-        summary.innerHTML = '<strong>We could not send your request.</strong> Please check your connection and try again.';
+        summary.innerHTML = `<strong>We could not send your ${kind === 'booking' ? 'request' : 'enquiry'}.</strong> Please check your connection and try again${kind === 'booking' ? '' : ', or email us directly'}.`;
         summary.focus();
         return;
+      } finally {
+        btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = label;
       }
     }
-    const rows = summaryRows(kind, data, form);
     const title = kind === 'booking' ? 'Thank you, your request is in.' : 'Thank you for your enquiry.';
     const next = kind === 'booking'
       ? 'We will reply to confirm the exact time. Your session is not booked until we have replied.'

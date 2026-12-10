@@ -49,7 +49,12 @@ Prices are shown as **MRP in ₹** (incl. of all taxes, Indian digit grouping).
 | `/book/` | `book/index.html`, `src/forms.js` | Book a Listening Session: session type, date/time, room, your details |
 | `/contact/` | `contact/index.html`, `src/forms.js` | Send us an enquiry. Pre-fills from `?product=<slug>` (floor-standing-speaker, bookshelf-speaker, integrated-amplifier, av-receiver) or `?topic=Feedback+on+our+service` |
 
-Both forms validate in the browser and show a summary of what was entered. **They do not send anything yet.**
-To make them live, set `ENDPOINTS.booking` / `ENDPOINTS.enquiry` at the top of `src/forms.js` to a URL that accepts
-a JSON `POST` (a form service or your own API). Until then the confirmation screen says the request was not sent.
+Both forms are delivered by **[Web3Forms](https://web3forms.com)**, which emails each submission to the address
+the access key was created for (Reply-To is set to the visitor, so you can answer directly).
+
+1. Get a free access key at web3forms.com (enter the inbox that should receive the forms).
+2. `cp .env.example .env.local` and set `WEB3FORMS_KEY=<your key>`.
+3. Restart `npm run dev`. On Vercel, add `WEB3FORMS_KEY` under Project → Settings → Environment Variables and redeploy.
+
+Without a key the forms still validate, but say clearly that nothing was sent. A hidden `botcheck` field filters spam bots.
 `vite.config.js` lists all three pages so `npm run build` outputs `dist/book/` and `dist/contact/`.

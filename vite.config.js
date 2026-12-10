@@ -3,6 +3,8 @@ import { defineConfig } from 'vite';
 
 // Multi-page build: home, /book/ and /contact/.
 export default defineConfig({
+  // Expose WEB3FORMS_KEY (and the usual VITE_* vars) to browser code. The Web3Forms key is public by design.
+  envPrefix: ['VITE_', 'WEB3FORMS_'],
   build: {
     rollupOptions: {
       input: {

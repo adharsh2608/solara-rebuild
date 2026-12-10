@@ -125,3 +125,7 @@
 .xform select option { background: #1b1c22; color: var(--ink); }
 .f-note { background: rgba(142, 92, 255, .1); }
 .f-done .eyebrow { color: var(--ink-2); }
+/* neutralise the home page's generic .pill badge style inside forms */
+.pills .pill { display: inline-block; padding: 0; height: auto; border: 0; border-radius: 999px; background: none; text-transform: none; letter-spacing: normal; font-size: inherit; color: inherit; }
+.pills .pill span { letter-spacing: normal; text-transform: none; }
+.f-botcheck { display: none !important; }

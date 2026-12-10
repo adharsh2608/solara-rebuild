@@ -64,8 +64,8 @@
                 </div>
               </div>
               <div class="f-field">
-                <label for="message">Your message <span class="req">Required</span></label>
-                <textarea id="message" name="message" rows="6" required aria-describedby="message-hint message-err" placeholder="What you listen to, what you watch, and the room you have."></textarea>
+                <label for="message">Your message <span class="opt">Optional</span></label>
+                <textarea id="message" name="message" rows="6" aria-describedby="message-hint message-err" placeholder="What you listen to, what you watch, and the room you have."></textarea>
                 <p class="f-hint" id="message-hint">A few sentences is plenty.</p>
                 <p class="f-err" id="message-err"></p>
               </div>
@@ -92,7 +92,9 @@
               <label class="f-consent"><input type="checkbox" name="consent" id="consent" required aria-describedby="consent-err" /><span>I agree that Cinexphere may use these details to reply to my enquiry, as described in the <a href="/#privacy">Privacy Policy</a>.</span></label>
               <p class="f-err" id="consent-err"></p>
             </fieldset>
-            <div class="f-submit">
+            <!-- Spam trap for Web3Forms: hidden from people, bots tick it. -->
+          <input type="checkbox" name="botcheck" class="f-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="f-submit">
               <button class="btn btn-light btn-lg" type="submit">Send Enquiry <svg class="i"><use href="#i-arrow-r"/></svg></button>
             </div>
           </form>
