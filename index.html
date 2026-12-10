@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-loading="true">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <meta name="description" content="SOLARA HALO S1 — a portable spatial speaker. Choose a finish and try the local reservation preview." />
+  <title>SOLARA HALO S1 | Sound with presence.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <!-- First-load overlay -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-ui"><p class="loader-mark">SOLARA</p><span class="loader-line"><i></i></span></div>
+    <span class="sr-only">Preparing your experience</span>
+  </div>
+
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="#top" aria-label="SOLARA: Back to top"><strong>SOLARA</strong><span>HALO S1</span></a>
+      <nav class="nav" aria-label="Product sections">
+        <a href="#promise">The idea</a>
+        <a href="#engineering">Design</a>
+        <a href="#materials">Finishes</a>
+        <a href="#specifications">Specifications</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-cta" href="#materials">Choose your finish <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+        <button class="bag-btn" id="bag-open" aria-label="Open bag, 0 items">
+          <svg class="i"><use href="#i-bag"/></svg><span class="bag-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: pinned, scroll-driven chapters -->
+    <section class="hero" id="top" aria-label="SOLARA HALO S1 product story">
+      <div class="hero-sticky">
+        <div class="hero-word" aria-hidden="true" id="hero-word">SOLARA</div>
+        <div class="hero-stage viewer" id="hero-stage" tabindex="0" role="group" aria-label="Explore the HALO S1 speaker">
+          <canvas id="hero-canvas"></canvas>
+        </div>
+        <div class="wrap hero-meta"><span>Portable spatial speaker</span><span>S1 / Acoustic lab</span></div>
+        <div class="wrap hero-copy" id="hero-copy">
+          <p class="eyebrow dot" id="hero-eyebrow"></p>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-body" id="hero-body"></p>
+          <p class="hero-labels" id="hero-labels"></p>
+          <div class="hero-ctas">
+            <a class="btn btn-light btn-lg" href="#materials">Choose your finish <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn-text" href="#promise">Explore acoustics <svg class="i"><use href="#i-arrow-d"/></svg></a>
+          </div>
+          <p class="hero-price"><strong data-price></strong> <span>Launch price · Lab preview</span></p>
+        </div>
+        <div class="wrap hero-bottom">
+          <div>
+            <p class="eyebrow muted">Explore the object</p>
+            <nav class="chapters" id="chapters" aria-label="Hero scroll progress"></nav>
+          </div>
+          <div class="view-ctrl" data-for="hero"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMISE -->
+    <section class="sec light" id="promise">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow" data-c="promise.eyebrow"></p>
+          <h2 class="display-dark" data-c="promise.punchline"></h2>
+          <p class="lead" data-c="promise.statement"></p>
+        </div>
+        <div class="benefits" id="benefits"></div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING -->
+    <section class="sec light alt" id="engineering">
+      <div class="wrap grid-2">
+        <div class="sticky-col">
+          <p class="eyebrow" data-c="pillars.eyebrow"></p>
+          <h2 class="h2" data-c="pillars.headline"></h2>
+          <p class="lead" data-c="pillars.body"></p>
+        </div>
+        <ol class="pillars" id="pillars"></ol>
+      </div>
+    </section>
+
+    <!-- MATERIALS / CONFIGURATOR -->
+    <section class="sec dark" id="materials" aria-labelledby="materials-title">
+      <div class="wrap grid-config">
+        <div class="config">
+          <p class="eyebrow accent"><span>03 /</span> Make it yours</p>
+          <h2 class="h2" id="materials-title">Three finishes.<br>One acoustic body.</h2>
+          <p class="lead">Change the finish without changing the speaker silhouette.</p>
+
+          <div class="row-between small"><span>Choose a finish</span><span class="muted" id="finish-index">01 — 03</span></div>
+          <div class="finishes" role="radiogroup" aria-label="Material variant" id="finishes"></div>
+          <p class="finish-desc" id="finish-desc"></p>
+          <p class="fine muted">Finish visualization. The woven texture and silhouette stay true to the model.</p>
+
+          <div class="buy-row">
+            <div>
+              <p class="small">Quantity</p>
+              <div class="stepper" role="group" aria-label="Quantity">
+                <button data-step="-1" aria-label="Decrease quantity">−</button>
+                <output id="qty" role="status" aria-label="Selected quantity">1</output>
+                <button data-step="1" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div class="price-block">
+              <p class="fine muted">Launch price · USD</p>
+              <p class="price-xl" data-price></p>
+              <p class="fine muted">per speaker</p>
+            </div>
+          </div>
+          <button class="btn btn-light btn-block" id="add-to-bag"><svg class="i"><use href="#i-bag"/></svg> Add to bag</button>
+          <button class="btn btn-ghost btn-block" data-reserve>Preview reservation</button>
+          <p class="fine"><i class="pip"></i> Founders batch reservation opens after acoustic validation.</p>
+          <p class="fine muted">Explore the full reservation preview. No payment is collected and no real order is placed.</p>
+        </div>
+        <div class="config-stage">
+          <div class="viewer stage-box" id="config-stage" tabindex="0" role="group" aria-label="HALO S1 interactive finish preview">
+            <canvas id="config-canvas"></canvas>
+            <div class="view-ctrl floating" data-for="config"></div>
+          </div>
+          <div class="stage-caption"><span>HALO S1</span><span data-finish-name></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIFICATIONS -->
+    <section class="sec dark alt" id="specifications">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow">04 / Specifications</p>
+          <h2 class="h2" data-c="specs.headline"></h2>
+          <p class="lead" data-c="specs.body"></p>
+          <p class="note" data-c="specs.note"></p>
+        </div>
+        <div class="accordion" id="specs"></div>
+      </div>
+    </section>
+
+    <!-- QUALITIES / GALLERY -->
+    <section class="sec light" id="qualities">
+      <div class="wrap">
+        <div class="row-between end">
+          <div>
+            <p class="eyebrow">05 / In every detail</p>
+            <h2 class="h2" data-c="qualities.headline"></h2>
+          </div>
+          <p class="lead narrow" data-c="qualities.body"></p>
+        </div>
+        <div class="gallery" id="gallery" aria-label="Product craft gallery"></div>
+        <div class="qualities" id="quality-list"></div>
+      </div>
+    </section>
+
+    <!-- SUBSCRIBE -->
+    <section class="sec light alt" id="subscribe">
+      <div class="wrap grid-2">
+        <div>
+          <p class="eyebrow" data-c="subscribe.eyebrow"></p>
+          <h2 class="h2" data-c="subscribe.headline"></h2>
+          <p class="lead" data-c="subscribe.body"></p>
+          <p class="lead" id="newsletter-disclosure" data-c="subscribe.disclosure"></p>
+        </div>
+        <form class="newsletter" id="newsletter" novalidate aria-label="Launch updates preview">
+          <label for="newsletter-email">Email</label>
+          <div class="nl-row">
+            <input id="newsletter-email" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="newsletter-disclosure nl-status" />
+            <button class="btn btn-dark" type="submit">Preview sign-up <svg class="i"><use href="#i-arrow-r"/></svg></button>
+          </div>
+          <p class="nl-status" id="nl-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FINAL PREORDER -->
+    <section class="sec dark final" id="final-preorder">
+      <div class="wrap grid-2 center">
+        <div class="viewer stage-box" id="final-stage" tabindex="0" role="group" aria-label="HALO S1 final product view">
+          <canvas id="final-canvas"></canvas>
+          <div class="view-ctrl floating center" data-for="final"></div>
+        </div>
+        <div>
+          <p class="eyebrow">SOLARA HALO S1 / Your next listening space</p>
+          <h2 class="display">READY TO CARRY SOUND?</h2>
+          <p class="lead">Find your finish. Explore the reservation experience. This acoustic lab preview is yours to try.</p>
+          <p class="final-price"><span class="eyebrow muted">Launch price</span><strong data-price></strong><span class="muted">USD</span></p>
+          <p class="final-sel"><i class="swatch" data-finish-swatch></i><span data-finish-name></span> / Qty <span data-qty></span> <a href="#materials">Change</a></p>
+          <div class="hero-ctas">
+            <button class="btn btn-light btn-lg" data-reserve>Preview reservation <svg class="i"><use href="#i-arrow-ur"/></svg></button>
+            <a class="btn-text underline" href="#subscribe">Explore launch updates</a>
+          </div>
+          <p class="fine muted">Founders batch reservation opens after acoustic validation. Lab preorder demo. No payment is collected. No real reservation is placed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="wrap">
+      <div class="row-between">
+        <div><p class="footer-logo">SOLARA</p><p class="fine muted">HALO S1 / Sound with presence.</p></div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#promise">The idea</a><a href="#engineering">Design</a><a href="#materials">Finishes</a><a href="#specifications">Specifications</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+        </nav>
+      </div>
+      <div class="legal">
+        <section id="privacy" aria-labelledby="privacy-h"><h2 id="privacy-h">Privacy</h2><p>The bag and your latest demonstration reference are saved locally in this browser when storage is available. Preview name and email entries stay in memory for this visit; they are not stored or sent. No subscription or account is created.</p></section>
+        <section id="terms" aria-labelledby="terms-h"><h2 id="terms-h">Terms</h2><p>SOLARA product launch prototype for a non-transactional acoustic lab demo. Product specifications are targets pending validation. No payment, real reservation or shipment is created. Shipping, taxes and delivery timing are not quoted.</p></section>
+      </div>
+      <div class="row-between fine muted"><span>SOLARA / Acoustic lab preview</span><a href="#top">Back to top ↑</a></div>
+    </div>
+    <div class="footer-word" aria-hidden="true">SOLARA</div>
+  </footer>
+
+  <!-- Sticky buy bar -->
+  <div class="buybar" id="buybar" aria-hidden="true">
+    <i class="swatch lg" data-finish-swatch></i>
+    <div class="bb-name"><strong>HALO S1</strong><span data-finish-name></span></div>
+    <div class="bb-price"><strong data-price></strong><span>USD · Lab preview</span></div>
+    <a class="bb-link" href="#materials" tabindex="-1">Change finish <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+    <button class="btn btn-light" id="bb-add" tabindex="-1"><svg class="i"><use href="#i-bag"/></svg> Add to bag</button>
+  </div>
+
+  <!-- Bag drawer -->
+  <div class="overlay" id="bag-overlay" hidden></div>
+  <aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+    <button class="close" data-close aria-label="Close bag"><svg class="i"><use href="#i-x"/></svg></button>
+    <p class="eyebrow">SOLARA / HALO S1</p>
+    <h2 id="bag-title">Your bag <span class="pill" id="bag-pill"></span></h2>
+    <div class="drawer-body" id="bag-body"></div>
+    <div class="drawer-foot" id="bag-foot"></div>
+  </aside>
+
+  <!-- Checkout preview modal -->
+  <div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="co-title" hidden>
+    <div class="modal-card" id="co-card"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l-1 12H5L4 8Zm4 0V6a4 4 0 0 1 8 0v2M4 12h16" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-rot-l" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10A8 8 0 1 1 6 16" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-rot-r" viewBox="0 0 24 24"><path d="M20 4v6h-6m5.5 0A8 8 0 1 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3m-8 0 1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
