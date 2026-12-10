@@ -1,5 +1,5 @@
 import * as C from './content.js';
-import { Viewer, renderStills } from './speaker.js';
+import { Viewer } from './speaker.js';
 import { store, money, persistent } from './store.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -47,7 +47,7 @@ $('#specs').addEventListener('click', e => {
 
 $('#gallery').innerHTML = C.qualities.gallery.map((g, i) => `
   <article class="shot">
-    <figure><img alt="${esc(g.title)}. ${esc(g.caption)}" data-view="${g.view}" /></figure>
+    <figure><img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async" width="1122" height="1402" /></figure>
     <div class="shot-cap"><span>${pad(i + 1)}</span><div><h3>${esc(g.title)}</h3><p>${esc(g.caption)}</p></div></div>
   </article>`).join('');
 
@@ -263,12 +263,6 @@ function showDialog(el, overlay) {
 /* Bag drawer                                                           */
 /* ------------------------------------------------------------------ */
 
-const thumbs = {};
-function thumbFor(id) {
-  if (!thumbs[id]) [thumbs[id]] = renderStills(finishById(id), ['three-quarter'], 220, 270);
-  return thumbs[id];
-}
-
 let bagNotice = '';
 let closeBag = null;
 function openBag(notice = '') {
@@ -309,7 +303,7 @@ function renderBag() {
       ${bag.map(l => {
         const f = finishById(l.finish);
         return `<li class="line" data-f="${f.id}">
-          <div class="line-thumb" style="background-image:url(${thumbFor(f.id)})" role="img" aria-label="${esc(C.product.name)} product reference"></div>
+          <div class="line-thumb" style="background-image:url(${C.qualities.thumb})" role="img" aria-label="${esc(C.product.name)} product reference"></div>
           <div>
             <h3>${esc(C.product.fullName)}</h3>
             <p class="meta"><i class="swatch" style="--sw:${f.swatch}"></i>${esc(f.name)} · <span class="muted">${money(C.commerce.price)} each</span></p>
@@ -544,7 +538,7 @@ addEventListener('resize', onScroll);
 onScroll();
 
 /* ------------------------------------------------------------------ */
-/* Loader + deferred gallery stills                                     */
+/* Loader                                                               */
 /* ------------------------------------------------------------------ */
 
 const loaderLine = $('.loader-line i');
@@ -554,8 +548,3 @@ Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then
   setTimeout(() => document.documentElement.removeAttribute('data-loading'), 450);
 });
 
-(window.requestIdleCallback || (fn => setTimeout(fn, 800)))(() => {
-  const imgs = $$('#gallery img');
-  const urls = renderStills(C.finishes[0], imgs.map(i => i.dataset.view));
-  imgs.forEach((img, i) => { img.src = urls[i]; });
-});

@@ -1,3 +1,7 @@
+import frontViews from './assets/gallery/front-views.jpg';
+import rearPair from './assets/gallery/rear-pair.jpg';
+import rearAngle from './assets/gallery/rear-angle.jpg';
+
 // Site content. Structure mirrors the theme object recovered from the original
 // bundle (brand / product / commerce / heroStory / sections / ...). Replace the
 // copy and brand freely — every section renders from this file.
@@ -116,12 +120,17 @@ export const qualities = {
   eyebrow: 'In every detail',
   headline: 'Made to belong.\nBuilt to move.',
   body: 'From the tactile control plane to the grounded base, each detail has a purpose.',
-  // `view` selects a camera angle for the procedurally rendered still.
+  // Photos live in src/assets/gallery (imported so Vite fingerprints them).
   gallery: [
-    { title: 'Control face', caption: 'The control plane remains readable and tactile.', view: 'top' },
-    { title: 'Cabinet profile', caption: 'The complete shell, controls, and grounded base stay visible.', view: 'front' },
-    { title: 'Room-field stance', caption: 'A diagonal stance echoes the hero projection plan.', view: 'three-quarter' },
+    { title: 'Control face', caption: 'The control plane remains readable and tactile.', src: frontViews,
+      alt: 'Four views of a pair of wood-finish bookshelf speakers with tweeter and woofer drivers.' },
+    { title: 'Cabinet profile', caption: 'The complete shell, controls, and grounded base stay visible.', src: rearPair,
+      alt: 'Rear of two wood-finish speakers showing terminal plates and binding posts.' },
+    { title: 'Room-field stance', caption: 'A diagonal stance echoes the hero projection plan.', src: rearAngle,
+      alt: 'Angled rear view of two wood-finish speakers on a green backdrop.' },
   ],
+  // Thumbnail used for bag lines.
+  thumb: rearAngle,
   items: [
     { title: 'Construction', body: 'A continuous acoustic shell hides grille transitions.', support: 'One body, no visual seams.' },
     { title: 'Carry', body: 'Weighted body and soft grip move cleanly room to room.', support: 'Portable without visual bulk.' },

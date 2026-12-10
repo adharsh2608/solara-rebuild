@@ -13,7 +13,8 @@ npm run build    # static output in dist/
 |---|---|
 | `index.html` | Page shell: hero, promise, engineering, materials, specs, qualities, subscribe, final, footer, bag drawer, checkout modal |
 | `src/content.js` | All copy, finishes (with 3D colours), specs, and per-chapter hero camera poses. Edit this file to rebrand |
-| `src/speaker.js` | Procedural three.js speaker (woven-mesh canvas textures, knurled crown, radiator pads), interactive `Viewer`, offscreen gallery stills |
+| `src/speaker.js` | Procedural three.js speaker (woven-mesh canvas textures, knurled crown, radiator pads) and the interactive `Viewer` |
+| `src/assets/gallery/` | Gallery and bag thumbnail photos, imported in `src/content.js` |
 | `src/store.js` | Bag state in localStorage (max 9 per finish), demo checkout reference; name and email are never stored |
 | `src/main.js` | Rendering, scroll-driven hero chapters, configurator, bag, checkout validation, newsletter, sticky buy bar, focus-trapped dialogs |
 | `src/styles.css` | Design tokens and responsive layout |
