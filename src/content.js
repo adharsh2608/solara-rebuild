@@ -1,146 +1,163 @@
+import v1 from './assets/views/01-front-pair.jpg';
+import v2 from './assets/views/02-front-angle-pair.jpg';
+import v3 from './assets/views/03-front-angle-single.jpg';
+import v4 from './assets/views/04-side-pair.jpg';
+import v5 from './assets/views/05-rear-angle.jpg';
+import v6 from './assets/views/06-rear-pair.jpg';
 import frontViews from './assets/gallery/front-views.jpg';
 import rearPair from './assets/gallery/rear-pair.jpg';
 import rearAngle from './assets/gallery/rear-angle.jpg';
 
-// Site content. Structure mirrors the theme object recovered from the original
-// bundle (brand / product / commerce / heroStory / sections / ...). Replace the
-// copy and brand freely — every section renders from this file.
+// Site copy, written to the Cinexphere Brand Design Guidelines v1.0:
+// - service names and order exactly as listed in "Areas of Expertise"
+// - tagline and commitment line used verbatim
+// - tone: expert but plain, confident not loud, "we" and "you", no
+//   exclamation marks, no "best ever" claims, no specs we can't verify.
 
-export const brand = { name: 'SOLARA', tagline: 'Sound with presence.' };
+export const brand = {
+  name: 'Cinexphere',
+  tagline: 'DESIGNED FOR SOUND. BUILT FOR LISTENING.',
+  commitment: 'To deliver exceptional sound, professional service and lasting customer satisfaction.',
+};
 
-export const product = { name: 'HALO S1', fullName: 'SOLARA HALO S1', category: 'Portable spatial speaker' };
+export const product = { name: 'Bookshelf speaker pair', fullName: 'Two-way bookshelf speakers' };
+
+// Product photos in walk-around order: the viewers step through these when
+// you drag, use the arrow keys, or press the rotate buttons.
+export const productViews = [
+  { src: v1, label: 'Front', alt: 'Pair of wood-finish bookshelf speakers, front view.' },
+  { src: v2, label: 'Front three-quarter', alt: 'Pair of wood-finish speakers from a front three-quarter angle.' },
+  { src: v3, label: 'Single cabinet', alt: 'Single wood-finish speaker from a front three-quarter angle.' },
+  { src: v4, label: 'Side', alt: 'Two wood-finish speaker cabinets seen from the side.' },
+  { src: v5, label: 'Rear three-quarter', alt: 'Rear of two wood-finish speakers at an angle, showing terminal plates.' },
+  { src: v6, label: 'Rear', alt: 'Rear of two wood-finish speakers showing terminal plates and binding posts.' },
+];
 
 export const commerce = {
   currency: 'USD',
-  price: 429,
+  price: 429, // PLACEHOLDER: set the real price per pair before publishing ("Honest Business").
+  unit: 'per pair',
   maxPerFinish: 9,
-  availability: 'Founders batch reservation opens after acoustic validation',
+  availability: 'Prices, inclusions and timelines are confirmed in your written quote',
 };
 
-// Each chapter also carries the 3D pose used by the scroll-driven hero.
-// pos/rot are model-space offsets; scale multiplies the base model scale.
+// Each chapter selects which product photo the pinned hero shows.
+// Headlines use the Display style (caps); eyebrows are short labels.
 export const chapters = [
   {
-    id: 'identity', label: 'Identity', eyebrow: 'SOLARA HALO S1', word: 'SOLARA',
-    headline: 'SOUND THAT HOLDS THE ROOM.',
-    body: 'A portable spatial speaker tuned for wide projection and daily movement.',
-    labels: ['360° field target', 'Carry form'],
-    pose: { pos: [1.45, -0.1, 0], rot: [0.12, -0.55, -0.06], scale: 1.0 },
-    accent: '#8e5cff',
+    id: 'sound', label: 'Sound', eyebrow: 'Cinexphere', word: 'SOUND',
+    headline: 'DESIGNED FOR SOUND.',
+    body: 'We design, supply, install and support premium two-channel and home theatre systems.',
+    labels: ['Two-channel stereo', 'Home theatre'],
+    view: 0,
   },
   {
-    id: 'form', label: 'Form', eyebrow: 'FORM', word: 'FORM',
-    headline: 'WRAPPED AROUND AIR.',
-    body: 'A continuous mesh shell lets the cabinet project outward without reading like a box.',
-    labels: ['Mesh shell', 'Port geometry'],
-    pose: { pos: [1.35, -0.05, 0], rot: [0.05, -1.25, 0.0], scale: 1.05 },
-    accent: '#8e5cff',
+    id: 'stereo', label: 'Stereo', eyebrow: 'Two-Channel Stereo Systems', word: 'STEREO',
+    headline: 'BUILT FOR LISTENING.',
+    body: 'High-fidelity stereo for dedicated music listening, matched to your room.',
+    labels: ['Two-way design', 'Bookshelf size'],
+    view: 1,
   },
   {
-    id: 'material', label: 'Material', eyebrow: 'CONTROL', word: 'CONTROL',
-    headline: 'TACTILE BY DESIGN.',
-    body: 'A raised alloy crown gives volume, play, and pairing a physical anchor.',
-    labels: ['Alloy crown', 'Haptic click'],
-    pose: { pos: [1.4, -0.15, 0], rot: [0.32, 0.0, 0.0], scale: 1.0 },
-    accent: '#b79a73',
+    id: 'products', label: 'Products', eyebrow: 'Audio Equipment Sales', word: 'GENUINE',
+    headline: 'GENUINE PRODUCTS. REAL SPECS.',
+    body: 'We supply genuine, authorised audio and AV products, and tell you why each one suits your room.',
+    labels: ['Authorised', 'Clearly priced'],
+    view: 2,
   },
   {
-    id: 'performance', label: 'Performance', eyebrow: 'ENDURANCE', word: 'ENDURANCE',
-    headline: 'BUILT FOR THE SECOND ROOM.',
-    body: 'Sealed ports, a grippy base, and battery-first packaging keep sound stable.',
-    labels: ['18-hour target', 'Weather-ready'],
-    pose: { pos: [1.3, 0.0, 0], rot: [-0.3, 0.35, -0.3], scale: 1.12 },
-    accent: '#b79a73',
+    id: 'installation', label: 'Installation', eyebrow: 'Professional Installation', word: 'INSTALL',
+    headline: 'NEAT. TESTED. DOCUMENTED.',
+    body: 'Our own team installs, tests and documents every system we supply.',
+    labels: ['Tidy wiring', 'In-room testing'],
+    view: 4,
   },
   {
-    id: 'signature', label: 'Signature', eyebrow: 'SIGNATURE', word: 'HALO S1',
-    headline: 'HALO S1. CARRIED SOUND.',
-    body: 'A speaker launch story that makes acoustics visible without lifestyle props.',
-    labels: ['Founders batch', 'SOLARA lab'],
-    pose: { pos: [1.3, -0.1, 0], rot: [0.15, -0.35, 0.12], scale: 1.08 },
-    accent: '#e7e2d8',
+    id: 'support', label: 'Support', eyebrow: 'Service & After-Sales Support', word: 'SUPPORT',
+    headline: 'HERE AFTER THE INSTALL.',
+    body: 'Calibration, servicing and ongoing support. We follow up once your system is in.',
+    labels: ['Calibration', 'Servicing'],
+    view: 5,
   },
 ];
 
+// "Areas of Expertise": exact names, exact order.
 export const promise = {
-  eyebrow: 'Portable spatial speaker',
-  punchline: 'WIDE. TACTILE. SEALED.',
-  statement: 'Wide projection, tactile control, and refined sealing in one compact speaker body.',
+  eyebrow: 'Areas of expertise',
+  punchline: 'WHAT WE DO.',
+  statement: 'Cinexphere designs, supplies, installs and supports premium two-channel and home theatre systems.',
   benefits: [
-    { metric: '360 field target', title: 'Wide listening field', body: 'Dual opposing drivers and guided vents spread sound evenly across a small room.' },
-    { metric: 'Dual radiator path', title: 'Controlled low end', body: 'A tuned radiator path keeps bass present without smearing vocals.' },
-    { metric: '18-hour target', title: 'All-day battery', body: 'The battery package prioritizes consistent output through the session.' },
-    { metric: 'IP67 target', title: 'Weather-ready shell', body: 'Sealed controls, mesh drainage, and a silicone base support outdoor use.' },
-  ],
+    { title: 'Two-Channel Stereo Systems', body: 'High-fidelity stereo for dedicated music listening.' },
+    { title: 'Home Theatre Systems', body: 'Multi-channel cinema sound and picture for the home.' },
+    { title: 'Audio Equipment Sales', body: 'Genuine, authorised audio and AV products.' },
+    { title: 'Professional Installation', body: 'Neat, tested, documented installation work.' },
+    { title: 'Audio & Home Theatre Consultancy', body: 'Expert advice matched to the room, budget and use.' },
+    { title: 'System Design & Upgrades', body: 'New system plans and upgrades to existing setups.' },
+    { title: 'Service & After-Sales Support', body: 'Calibration, servicing and ongoing support.' },
+  ].map((b, i) => ({ ...b, metric: String(i + 1).padStart(2, '0') })),
 };
 
+// The seven company guidelines, with "in practice" written to the customer.
 export const pillars = {
-  eyebrow: 'Acoustic engineering',
-  headline: 'The shell, controls, and sealing carry the sound.',
-  body: 'Each pillar connects physical design to daily listening.',
+  eyebrow: 'How we work',
+  headline: 'Knowledgeable, calm and honest.',
+  body: 'Seven commitments shape every conversation, quote and installation.',
   items: [
-    { title: 'Acoustic shell', body: 'The mesh, cabinet volume, and radiator path are treated as one tuned enclosure.', proof: 'Sound quality starts with the body.' },
-    { title: 'Physical control', body: 'A raised crown and simple control plane make common actions immediate.', proof: 'You should not need a screen to adjust the room.' },
-    { title: 'Portable sealing', body: 'The base, port lips, and button seals are planned around water and dust.', proof: 'Durability without turning the object into a toolbox.' },
+    { title: 'Customer First', body: 'We understand your needs and recommend the right solutions.', proof: 'We ask about your room, music and budget before naming products.' },
+    { title: 'Quality & Performance', body: 'We focus on genuine products and exceptional sound quality.', proof: 'We name genuine brands and real specs.' },
+    { title: 'Honest Business', body: 'We are open about pricing, product details and commitments.', proof: 'Every quote shows clear prices, inclusions and timelines.' },
+    { title: 'Professional Service', body: 'Quality installation, neat workmanship and reliable support.', proof: 'We leave tidy installs and state response times plainly.' },
+    { title: 'Technical Excellence', body: 'Knowledgeable consultancy and properly matched systems.', proof: 'We explain why a system suits your room, in plain words.' },
+    { title: 'Customer Satisfaction', body: 'Lasting relationships built on trust and dependable service.', proof: 'We follow up after installation and ask for your feedback.' },
+    { title: 'Business Integrity', body: 'Professionalism, financial discipline and ethical practice.', proof: 'We keep promises in writing and make no exaggerated claims.' },
   ],
 };
 
-// Colours drive both the UI swatch and the procedural 3D materials.
+// Swatches are UI-only. Only Cherry appears in the photos; the other finishes
+// are PLACEHOLDERS — confirm what you can actually supply.
 export const finishes = [
-  {
-    id: 'graphite-mesh', name: 'Graphite Mesh', swatch: '#101318',
-    description: 'Dark woven grille, graphite body, black silicone base, and violet signal accents.',
-    colors: { mesh: '#24282d', cap: '#1d2025', base: '#0d0f12', crown: '#b0704a', led: '#3cff6a', crownMetal: 0.9, crownRough: 0.38 },
-  },
-  {
-    id: 'mist-alloy', name: 'Mist Alloy', swatch: '#eadcc6',
-    description: 'Warm beige mesh, soft alloy crown, and a grounded graphite base.',
-    colors: { mesh: '#d8ccb6', cap: '#d3c4ab', base: '#c0b096', crown: '#c4a37a', led: '#3cff6a', crownMetal: 0.75, crownRough: 0.35 },
-  },
-  {
-    id: 'copper-signal', name: 'Copper Signal', swatch: '#b79a73',
-    description: 'Warm alloy mesh, grounded graphite base, and a muted signal detail.',
-    colors: { mesh: '#9a6a50', cap: '#a8775a', base: '#1a1b1e', crown: '#d8b48a', led: '#ffb36a', crownMetal: 0.95, crownRough: 0.3 },
-  },
+  { id: 'cherry', name: 'Cherry', swatch: '#8c3d1f', description: 'Cherry wood cabinet with black driver baffles. This is the finish in every photo.' },
+  { id: 'piano-black', name: 'Piano Black', swatch: '#141416', description: 'Gloss black cabinet. Ask us for photos of this finish before you decide.' },
+  { id: 'walnut', name: 'Walnut', swatch: '#5b3b27', description: 'Darker walnut cabinet. Ask us for photos of this finish before you decide.' },
 ];
 
+// Only facts visible on the cabinets and rear plates, plus our services.
 export const specs = {
   eyebrow: 'Specifications',
-  headline: 'The details.\nWithout the noise.',
-  body: 'Explore the acoustic design, power system and physical construction.',
-  note: 'Lab specification targets. Performance and sealing remain subject to validation before reservations open.',
+  headline: 'The details, explained simply.',
+  body: 'What the cabinets tell us, and what it means for your room.',
+  note: 'Specifications shown are read from the cabinets and rear plates. Ask us for the full manufacturer data sheet.',
   groups: [
-    { title: 'Acoustics', items: [['Driver layout', 'Dual full-range opposing drivers'], ['Bass path', 'Dual passive radiator concept'], ['Projection', '360-degree room field target']] },
-    { title: 'Power', items: [['Battery', '18-hour mixed-use target'], ['Charging', 'USB-C fast-charge dock compatible'], ['Output', 'Stable through low battery']] },
-    { title: 'Body', items: [['Shell', 'Woven acoustic mesh'], ['Sealing', 'IP67 target'], ['Base', 'Soft-grip silicone']] },
+    { title: 'Design', items: [['Type', 'Two-way bookshelf loudspeaker'], ['Drivers', 'Tweeter and mid/bass driver'], ['Cabinet', 'Wood cabinet, cherry finish shown']] },
+    { title: 'Connections', items: [['Impedance', '4 Ω (rear plate)'], ['Terminals', 'One pair of binding posts per speaker'], ['Placement', 'Shelf or stand']] },
+    { title: 'Our service', items: [['Installation', 'Professional installation available'], ['Calibration', 'In-room setup and calibration'], ['Support', 'Service & after-sales support']] },
   ],
 };
 
 export const qualities = {
   eyebrow: 'In every detail',
-  headline: 'Made to belong.\nBuilt to move.',
-  body: 'From the tactile control plane to the grounded base, each detail has a purpose.',
-  // Photos live in src/assets/gallery (imported so Vite fingerprints them).
+  headline: 'Seen from every side.',
+  body: 'Real photographs of the cabinets, front and rear.',
   gallery: [
-    { title: 'Control face', caption: 'The control plane remains readable and tactile.', src: frontViews,
+    { title: 'Front baffles', caption: 'Tweeter above, mid/bass driver below, set in a wood cabinet.', src: frontViews,
       alt: 'Four views of a pair of wood-finish bookshelf speakers with tweeter and woofer drivers.' },
-    { title: 'Cabinet profile', caption: 'The complete shell, controls, and grounded base stay visible.', src: rearPair,
+    { title: 'Rear panels', caption: 'Terminal plates with binding posts and the rating plate.', src: rearPair,
       alt: 'Rear of two wood-finish speakers showing terminal plates and binding posts.' },
-    { title: 'Room-field stance', caption: 'A diagonal stance echoes the hero projection plan.', src: rearAngle,
+    { title: 'Cabinet profile', caption: 'A compact footprint for a shelf or a pair of stands.', src: rearAngle,
       alt: 'Angled rear view of two wood-finish speakers on a green backdrop.' },
   ],
   // Thumbnail used for bag lines.
   thumb: rearAngle,
   items: [
-    { title: 'Construction', body: 'A continuous acoustic shell hides grille transitions.', support: 'One body, no visual seams.' },
-    { title: 'Carry', body: 'Weighted body and soft grip move cleanly room to room.', support: 'Portable without visual bulk.' },
-    { title: 'Resilience', body: 'Sealed controls and drainage mesh handle daily use.', support: 'Refined daily protection.' },
+    { title: 'Matched to the room', body: 'Expert advice matched to the room, budget and use.', support: 'Audio & Home Theatre Consultancy' },
+    { title: 'Installed by our own team', body: 'Neat, tested, documented installation work.', support: 'Professional Installation' },
+    { title: 'Supported after the install', body: 'Calibration, servicing and ongoing support.', support: 'Service & After-Sales Support' },
   ],
 };
 
 export const subscribe = {
-  eyebrow: 'Updates',
-  headline: 'Join the acoustic launch briefing.',
-  body: 'Receive founders timing, tuning notes, and validation updates.',
-  disclosure: 'Try the sign-up preview. Your email is not saved or sent, and no subscription is created.',
+  eyebrow: 'Listening sessions',
+  headline: 'Book a Listening Session',
+  body: 'Hear a system before you decide. Leave your email and we will get in touch to arrange a time.',
+  disclosure: 'This form is a preview. Your email is not saved or sent, and no booking is made.',
 };

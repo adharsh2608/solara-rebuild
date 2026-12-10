@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0c0f" />
-  <meta name="description" content="SOLARA HALO S1 — a portable spatial speaker. Choose a finish and try the local reservation preview." />
-  <title>SOLARA HALO S1 | Sound with presence.</title>
+  <meta name="description" content="Cinexphere designs, supplies, installs and supports premium two-channel and home theatre systems." />
+  <title>Cinexphere | DESIGNED FOR SOUND. BUILT FOR LISTENING.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
 <body>
   <!-- First-load overlay -->
   <div class="loader" id="loader" role="status" aria-live="polite">
-    <div class="loader-ui"><p class="loader-mark">SOLARA</p><span class="loader-line"><i></i></span></div>
+    <div class="loader-ui"><img class="logo-img" data-logo alt="Cinexphere" width="200" height="41" /><span class="loader-line"><i></i></span></div>
     <span class="sr-only">Preparing your experience</span>
   </div>
 
@@ -22,15 +22,15 @@
 
   <header class="header" id="header">
     <div class="header-inner">
-      <a class="logo" href="#top" aria-label="SOLARA: Back to top"><strong>SOLARA</strong><span>HALO S1</span></a>
-      <nav class="nav" aria-label="Product sections">
-        <a href="#promise">The idea</a>
-        <a href="#engineering">Design</a>
-        <a href="#materials">Finishes</a>
+      <a class="logo" href="#top" aria-label="Cinexphere: back to top"><img class="logo-img" data-logo alt="Cinexphere" width="168" height="34" /></a>
+      <nav class="nav" aria-label="Site sections">
+        <a href="#promise">Services</a>
+        <a href="#engineering">How we work</a>
+        <a href="#materials">Speakers</a>
         <a href="#specifications">Specifications</a>
       </nav>
       <div class="header-actions">
-        <a class="header-cta" href="#materials">Choose your finish <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+        <a class="header-cta" href="#subscribe">Book a Listening Session <svg class="i"><use href="#i-arrow-ur"/></svg></a>
         <button class="bag-btn" id="bag-open" aria-label="Open bag, 0 items">
           <svg class="i"><use href="#i-bag"/></svg><span class="bag-count" hidden>0</span>
         </button>
@@ -40,27 +40,25 @@
 
   <main id="main">
     <!-- HERO: pinned, scroll-driven chapters -->
-    <section class="hero" id="top" aria-label="SOLARA HALO S1 product story">
+    <section class="hero" id="top" aria-label="Cinexphere introduction">
       <div class="hero-sticky">
-        <div class="hero-word" aria-hidden="true" id="hero-word">SOLARA</div>
-        <div class="hero-stage viewer" id="hero-stage" tabindex="0" role="group" aria-label="Explore the HALO S1 speaker">
-          <canvas id="hero-canvas"></canvas>
+        <div class="hero-word" aria-hidden="true" id="hero-word">SOUND</div>
+        <div class="hero-stage viewer" id="hero-stage" tabindex="0" role="group" aria-label="Explore the speaker: drag or use the arrow keys to change the view">
         </div>
-        <div class="wrap hero-meta"><span>Portable spatial speaker</span><span>S1 / Acoustic lab</span></div>
+        <div class="wrap hero-meta"><span>Premium audio &amp; home theatre solutions</span><span>Two-channel · Home theatre</span></div>
         <div class="wrap hero-copy" id="hero-copy">
           <p class="eyebrow dot" id="hero-eyebrow"></p>
           <h1 class="hero-title" id="hero-title"></h1>
           <p class="hero-body" id="hero-body"></p>
           <p class="hero-labels" id="hero-labels"></p>
           <div class="hero-ctas">
-            <a class="btn btn-light btn-lg" href="#materials">Choose your finish <svg class="i"><use href="#i-arrow-ur"/></svg></a>
-            <a class="btn-text" href="#promise">Explore acoustics <svg class="i"><use href="#i-arrow-d"/></svg></a>
+            <a class="btn btn-light btn-lg" href="#subscribe">Book a Listening Session <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+            <a class="btn-text" href="#promise">Our services <svg class="i"><use href="#i-arrow-d"/></svg></a>
           </div>
-          <p class="hero-price"><strong data-price></strong> <span>Launch price · Lab preview</span></p>
         </div>
         <div class="wrap hero-bottom">
           <div>
-            <p class="eyebrow muted">Explore the object</p>
+            <p class="eyebrow muted">Explore Cinexphere</p>
             <nav class="chapters" id="chapters" aria-label="Hero scroll progress"></nav>
           </div>
           <div class="view-ctrl" data-for="hero"></div>
@@ -96,14 +94,14 @@
     <section class="sec dark" id="materials" aria-labelledby="materials-title">
       <div class="wrap grid-config">
         <div class="config">
-          <p class="eyebrow accent"><span>03 /</span> Make it yours</p>
-          <h2 class="h2" id="materials-title">Three finishes.<br>One acoustic body.</h2>
-          <p class="lead">Change the finish without changing the speaker silhouette.</p>
+          <p class="eyebrow accent"><span>03 /</span> Speakers</p>
+          <h2 class="h2" id="materials-title">Two-way bookshelf speakers.</h2>
+          <p class="lead">A compact pair for dedicated music listening. Choose a finish, then walk around the cabinets in the photos.</p>
 
           <div class="row-between small"><span>Choose a finish</span><span class="muted" id="finish-index">01 — 03</span></div>
           <div class="finishes" role="radiogroup" aria-label="Material variant" id="finishes"></div>
           <p class="finish-desc" id="finish-desc"></p>
-          <p class="fine muted">Finish visualization. The woven texture and silhouette stay true to the model.</p>
+          <p class="fine muted">Drag the photo or use ← → to see each side.</p>
 
           <div class="buy-row">
             <div>
@@ -115,22 +113,21 @@
               </div>
             </div>
             <div class="price-block">
-              <p class="fine muted">Launch price · USD</p>
+              <p class="fine muted">Price · USD</p>
               <p class="price-xl" data-price></p>
-              <p class="fine muted">per speaker</p>
+              <p class="fine muted" data-unit></p>
             </div>
           </div>
           <button class="btn btn-light btn-block" id="add-to-bag"><svg class="i"><use href="#i-bag"/></svg> Add to bag</button>
           <button class="btn btn-ghost btn-block" data-reserve>Preview reservation</button>
-          <p class="fine"><i class="pip"></i> Founders batch reservation opens after acoustic validation.</p>
-          <p class="fine muted">Explore the full reservation preview. No payment is collected and no real order is placed.</p>
+          <p class="fine"><i class="pip"></i> Prices, inclusions and timelines are confirmed in your written quote.</p>
+          <p class="fine muted">This is a reservation preview. No payment is collected and no order is placed.</p>
         </div>
         <div class="config-stage">
-          <div class="viewer stage-box" id="config-stage" tabindex="0" role="group" aria-label="HALO S1 interactive finish preview">
-            <canvas id="config-canvas"></canvas>
-            <div class="view-ctrl floating" data-for="config"></div>
+          <div class="viewer stage-box" id="config-stage" tabindex="0" role="group" aria-label="Speaker photo viewer: drag or use the arrow keys to change the view">
+              <div class="view-ctrl floating" data-for="config"></div>
           </div>
-          <div class="stage-caption"><span>HALO S1</span><span data-finish-name></span></div>
+          <div class="stage-caption"><span>Bookshelf speaker pair</span><span data-finish-name></span></div>
         </div>
       </div>
     </section>
@@ -158,7 +155,7 @@
           </div>
           <p class="lead narrow" data-c="qualities.body"></p>
         </div>
-        <div class="gallery" id="gallery" aria-label="Product craft gallery"></div>
+        <div class="gallery" id="gallery" aria-label="Product photographs"></div>
         <div class="qualities" id="quality-list"></div>
       </div>
     </section>
@@ -172,11 +169,11 @@
           <p class="lead" data-c="subscribe.body"></p>
           <p class="lead" id="newsletter-disclosure" data-c="subscribe.disclosure"></p>
         </div>
-        <form class="newsletter" id="newsletter" novalidate aria-label="Launch updates preview">
+        <form class="newsletter" id="newsletter" novalidate aria-label="Listening session booking preview">
           <label for="newsletter-email">Email</label>
           <div class="nl-row">
             <input id="newsletter-email" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="newsletter-disclosure nl-status" />
-            <button class="btn btn-dark" type="submit">Preview sign-up <svg class="i"><use href="#i-arrow-r"/></svg></button>
+            <button class="btn btn-dark" type="submit">Book a Listening Session <svg class="i"><use href="#i-arrow-r"/></svg></button>
           </div>
           <p class="nl-status" id="nl-status" role="status"></p>
         </form>
@@ -186,21 +183,20 @@
     <!-- FINAL PREORDER -->
     <section class="sec dark final" id="final-preorder">
       <div class="wrap grid-2 center">
-        <div class="viewer stage-box" id="final-stage" tabindex="0" role="group" aria-label="HALO S1 final product view">
-          <canvas id="final-canvas"></canvas>
+        <div class="viewer stage-box" id="final-stage" tabindex="0" role="group" aria-label="Speaker photo viewer: drag or use the arrow keys to change the view">
           <div class="view-ctrl floating center" data-for="final"></div>
         </div>
         <div>
-          <p class="eyebrow">SOLARA HALO S1 / Your next listening space</p>
-          <h2 class="display">READY TO CARRY SOUND?</h2>
-          <p class="lead">Find your finish. Explore the reservation experience. This acoustic lab preview is yours to try.</p>
-          <p class="final-price"><span class="eyebrow muted">Launch price</span><strong data-price></strong><span class="muted">USD</span></p>
+          <p class="eyebrow">Cinexphere / Two-channel stereo</p>
+          <h2 class="display">HEAR IT IN YOUR ROOM.</h2>
+          <p class="lead">Tell us about your room, your music and your budget. We will recommend a system that suits all three.</p>
+          <p class="final-price"><span class="eyebrow muted">Price</span><strong data-price></strong><span class="muted">USD <span data-unit></span></span></p>
           <p class="final-sel"><i class="swatch" data-finish-swatch></i><span data-finish-name></span> / Qty <span data-qty></span> <a href="#materials">Change</a></p>
           <div class="hero-ctas">
             <button class="btn btn-light btn-lg" data-reserve>Preview reservation <svg class="i"><use href="#i-arrow-ur"/></svg></button>
-            <a class="btn-text underline" href="#subscribe">Explore launch updates</a>
+            <a class="btn-text underline" href="#subscribe">Book a Listening Session</a>
           </div>
-          <p class="fine muted">Founders batch reservation opens after acoustic validation. Lab preorder demo. No payment is collected. No real reservation is placed.</p>
+          <p class="fine muted">Prices, inclusions and timelines are confirmed in your written quote. This preview collects no payment and places no order.</p>
         </div>
       </div>
     </section>
@@ -209,25 +205,26 @@
   <footer class="footer" id="footer">
     <div class="wrap">
       <div class="row-between">
-        <div><p class="footer-logo">SOLARA</p><p class="fine muted">HALO S1 / Sound with presence.</p></div>
+        <div class="footer-brand"><img class="logo-img" data-logo alt="Cinexphere" width="236" height="48" /><p class="tagline">DESIGNED FOR SOUND. BUILT FOR LISTENING.</p></div>
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#promise">The idea</a><a href="#engineering">Design</a><a href="#materials">Finishes</a><a href="#specifications">Specifications</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
+          <a href="#promise">Services</a><a href="#engineering">How we work</a><a href="#materials">Speakers</a><a href="#specifications">Specifications</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>
         </nav>
       </div>
+      <blockquote class="commitment"><p class="eyebrow muted">Our commitment</p><p>To deliver exceptional sound, professional service and lasting customer satisfaction.</p></blockquote>
       <div class="legal">
-        <section id="privacy" aria-labelledby="privacy-h"><h2 id="privacy-h">Privacy</h2><p>The bag and your latest demonstration reference are saved locally in this browser when storage is available. Preview name and email entries stay in memory for this visit; they are not stored or sent. No subscription or account is created.</p></section>
-        <section id="terms" aria-labelledby="terms-h"><h2 id="terms-h">Terms</h2><p>SOLARA product launch prototype for a non-transactional acoustic lab demo. Product specifications are targets pending validation. No payment, real reservation or shipment is created. Shipping, taxes and delivery timing are not quoted.</p></section>
+        <section id="privacy" aria-labelledby="privacy-h"><h2 id="privacy-h">Privacy</h2><p>Your bag and your latest preview reference are saved in this browser when storage is available. Names and emails entered in previews stay in memory for this visit; they are not stored or sent. No account is created.</p></section>
+        <section id="terms" aria-labelledby="terms-h"><h2 id="terms-h">Terms</h2><p>This website includes a reservation and booking preview. No payment, order or booking is created. Prices, inclusions and timelines are confirmed in a written quote.</p></section>
       </div>
-      <div class="row-between fine muted"><span>SOLARA / Acoustic lab preview</span><a href="#top">Back to top ↑</a></div>
+      <div class="row-between fine muted"><span>© Cinexphere</span><a href="#top">Back to top ↑</a></div>
     </div>
-    <div class="footer-word" aria-hidden="true">SOLARA</div>
+    <div class="footer-word" aria-hidden="true">SOUND</div>
   </footer>
 
   <!-- Sticky buy bar -->
   <div class="buybar" id="buybar" aria-hidden="true">
     <i class="swatch lg" data-finish-swatch></i>
-    <div class="bb-name"><strong>HALO S1</strong><span data-finish-name></span></div>
-    <div class="bb-price"><strong data-price></strong><span>USD · Lab preview</span></div>
+    <div class="bb-name"><strong>Bookshelf speaker pair</strong><span data-finish-name></span></div>
+    <div class="bb-price"><strong data-price></strong><span>USD <span data-unit></span></span></div>
     <a class="bb-link" href="#materials" tabindex="-1">Change finish <svg class="i"><use href="#i-arrow-ur"/></svg></a>
     <button class="btn btn-light" id="bb-add" tabindex="-1"><svg class="i"><use href="#i-bag"/></svg> Add to bag</button>
   </div>
@@ -236,7 +233,7 @@
   <div class="overlay" id="bag-overlay" hidden></div>
   <aside class="drawer" id="bag" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
     <button class="close" data-close aria-label="Close bag"><svg class="i"><use href="#i-x"/></svg></button>
-    <p class="eyebrow">SOLARA / HALO S1</p>
+    <p class="eyebrow">Cinexphere / Your selection</p>
     <h2 id="bag-title">Your bag <span class="pill" id="bag-pill"></span></h2>
     <div class="drawer-body" id="bag-body"></div>
     <div class="drawer-foot" id="bag-foot"></div>

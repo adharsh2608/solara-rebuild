@@ -1,5 +1,6 @@
 import * as C from './content.js';
-import { Viewer } from './speaker.js';
+import { PhotoViewer } from './photo-viewer.js';
+import logoUrl from './assets/cinexphere-logo.png';
 import { store, money, persistent } from './store.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -20,6 +21,9 @@ $$('[data-c]').forEach(el => {
   el.textContent = sources[k][f];
 });
 $$('[data-price]').forEach(el => { el.textContent = money(C.commerce.price); });
+$$('[data-unit]').forEach(el => { el.textContent = C.commerce.unit; });
+// Official primary logo (white wordmark, plum X, charcoal band) from the brand guidelines PDF.
+$$('[data-logo]').forEach(el => { el.src = logoUrl; });
 
 $('#benefits').innerHTML = C.promise.benefits.map(b => `
   <article class="benefit"><small>${esc(b.metric)}</small><h3>${esc(b.title)}</h3><p>${esc(b.body)}</p></article>`).join('');
@@ -55,13 +59,13 @@ $('#quality-list').innerHTML = C.qualities.items.map(q => `
   <div><h3>${esc(q.title)}</h3><p>${esc(q.body)}</p><small>${esc(q.support)}</small></div>`).join('');
 
 /* ------------------------------------------------------------------ */
-/* 3D viewers                                                           */
+/* Photo viewers                                                          */
 /* ------------------------------------------------------------------ */
 
 const viewers = {
-  hero: new Viewer($('#hero-canvas'), { interactive: $('#hero-stage'), pose: C.chapters[0].pose }),
-  config: new Viewer($('#config-canvas'), { interactive: $('#config-stage'), pose: { pos: [0, -0.05, 0], rot: [0.14, -0.38, 0], scale: 1.25 } }),
-  final: new Viewer($('#final-canvas'), { interactive: $('#final-stage'), pose: { pos: [0, 0.05, 0], rot: [0.08, 0.05, 0], scale: 1.3 } }),
+  hero: new PhotoViewer($('#hero-stage'), C.productViews, { start: C.chapters[0].view }),
+  config: new PhotoViewer($('#config-stage'), C.productViews, { start: 2 }),
+  final: new PhotoViewer($('#final-stage'), C.productViews, { start: 1 }),
 };
 
 const ctrlHtml = `
@@ -75,8 +79,8 @@ $$('.view-ctrl').forEach(el => {
   const v = viewers[el.dataset.for];
   el.addEventListener('click', e => {
     const act = e.target.closest('button')?.dataset.act;
-    if (act === 'left') v.rotateBy(-0.6);
-    if (act === 'right') v.rotateBy(0.6);
+    if (act === 'left') v.rotateBy(-1);
+    if (act === 'right') v.rotateBy(1);
     if (act === 'reset') v.reset();
   });
 });
@@ -112,7 +116,7 @@ function setChapter(i, instant = false) {
     b.classList.toggle('active', j === i);
     if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
-  viewers.hero.setAccent(c.accent);
+  viewers.hero.show(c.view);
   if (instant || reduceMotion) return apply();
   heroCopy.classList.add('out');
   heroWord.classList.add('swap');
@@ -120,7 +124,6 @@ function setChapter(i, instant = false) {
   setChapter.t = setTimeout(apply, 260);
 }
 
-const smooth = t => t * t * (3 - 2 * t);
 function heroProgress() {
   const r = hero.getBoundingClientRect();
   const span = r.height - innerHeight;
@@ -133,13 +136,6 @@ function onHeroScroll() {
   const i = Math.min(n - 1, Math.floor(f));
   setChapter(i);
   chapterBtns.forEach((b, j) => b.style.setProperty('--fill', Math.min(1, Math.max(0, f - j)).toFixed(3)));
-  // Hold each pose for the first 55% of its chapter, then blend into the next.
-  const local = f - i;
-  const next = C.chapters[Math.min(n - 1, i + 1)].pose;
-  const cur = C.chapters[i].pose;
-  const k = local < 0.55 ? 0 : smooth((local - 0.55) / 0.45);
-  const mix = (a, b) => a.map((v, j) => v + (b[j] - v) * k);
-  viewers.hero.setPose({ pos: mix(cur.pos, next.pos), rot: mix(cur.rot, next.rot), scale: cur.scale + (next.scale - cur.scale) * k });
 }
 $('#chapters').addEventListener('click', e => {
   const b = e.target.closest('button');
@@ -183,8 +179,8 @@ function addSelection() {
   const after = store.get().bag.find(l => l.finish === finish).qty;
   const capped = after - before < qty;
   openBag(capped
-    ? `Preview limit reached: ${C.commerce.maxPerFinish} units per finish.`
-    : `${C.product.name} in ${finishById(finish).name} added to your bag.`);
+    ? `Preview limit reached: ${C.commerce.maxPerFinish} pairs per finish.`
+    : `${C.product.name} in ${finishById(finish).name} is in your bag.`);
 }
 $('#add-to-bag').addEventListener('click', addSelection);
 $('#bb-add').addEventListener('click', addSelection);
@@ -197,13 +193,8 @@ $$('[data-reserve]').forEach(b => b.addEventListener('click', () => {
 /* Reactive UI                                                          */
 /* ------------------------------------------------------------------ */
 
-let lastFinish = null;
 store.subscribe(s => {
   const f = finishById(s.selection.finish);
-  if (f.id !== lastFinish) {
-    lastFinish = f.id;
-    Object.values(viewers).forEach(v => v.setFinish(f));
-  }
   finishBtns.forEach(b => {
     const on = b.dataset.id === f.id;
     b.setAttribute('aria-checked', on);
@@ -284,9 +275,9 @@ function renderBag() {
   if (!bag.length) {
     body.innerHTML = `
       <div class="empty">
-        <h3>A little room for sound.</h3>
-        <p>Your bag is empty. Find the finish that feels at home.</p>
-        <a class="btn btn-light" href="#materials" data-nav>Explore finishes</a>
+        <h3>Your bag is empty.</h3>
+        <p>Choose a finish to add a pair, or book a listening session first.</p>
+        <a class="btn btn-light" href="#materials" data-nav>See the speakers</a>
         ${lastPreview ? `<button class="btn btn-ghost" data-last>View last preview</button>` : ''}
       </div>`;
     foot.innerHTML = '';
@@ -325,7 +316,7 @@ function renderBag() {
         </li>`;
       }).join('')}
     </ul>
-    <p class="fine muted" style="margin:16px 0">Preview limit: ${C.commerce.maxPerFinish} units per finish.</p>`;
+    <p class="fine muted" style="margin:16px 0">Preview limit: ${C.commerce.maxPerFinish} pairs per finish.</p>`;
 
   foot.innerHTML = `
     <div class="sum big"><span>Subtotal</span><strong>${money(store.subtotal())}</strong></div>
@@ -333,7 +324,7 @@ function renderBag() {
     <div class="sum sep"><span>Due today</span><span style="color:var(--ink)">${money(0)}</span></div>
     <button class="btn btn-light btn-block" data-checkout>Preview checkout ${icon('i-arrow-r')}</button>
     <a class="btn-text" href="#materials" data-nav>Keep exploring finishes</a>
-    <p class="foot-note">${icon('i-lock')} No payment is collected. Reservations open after acoustic validation.</p>`;
+    <p class="foot-note">${icon('i-lock')} No payment is collected. Prices are confirmed in your written quote.</p>`;
 }
 
 $('#bag').addEventListener('click', e => {
@@ -370,14 +361,14 @@ function openCheckout(lines, source) {
   if (!lines.length) {
     card.innerHTML = `
       <button class="close" data-close aria-label="Close preview checkout">${icon('i-x')}</button>
-      <p class="eyebrow">SOLARA / Local preview</p>
+      <p class="eyebrow">Cinexphere / Local preview</p>
       <h2 id="co-title">Your bag is empty.</h2>
       <p class="intro">Choose a finish before starting a checkout preview.</p>
-      <div class="co-foot"><span></span><a class="btn btn-light" href="#materials" data-close>Explore finishes</a></div>`;
+      <div class="co-foot"><span></span><a class="btn btn-light" href="#materials" data-close>See the speakers</a></div>`;
   } else {
     card.innerHTML = `
       <button class="close" data-close aria-label="Close preview checkout">${icon('i-x')}</button>
-      <p class="eyebrow">SOLARA / Local preview</p>
+      <p class="eyebrow">Cinexphere / Local preview</p>
       <h2 id="co-title">Preview checkout.</h2>
       <p class="intro">Review your selection and try the reservation flow. Nothing is sent and no payment is collected.</p>
       <form class="co-grid" id="co-form" novalidate>
@@ -399,7 +390,7 @@ function openCheckout(lines, source) {
           <div class="sum"><span>Shipping &amp; taxes</span><span>To be confirmed</span></div>
           <div class="sum big"><span>Product estimate</span><strong>${money(sub)}</strong></div>
           <div class="sum" style="border:0"><span>Due now</span><span>${money(0)}</span></div>
-          <p class="fine muted">${esc(C.commerce.availability)}. No delivery date is promised.</p>
+          <p class="fine muted">${esc(C.commerce.availability)}.</p>
         </aside>
       </form>
       <div class="co-foot">
@@ -455,7 +446,7 @@ function showDone(rec, fresh = false) {
     <button class="close" data-close aria-label="Close preview checkout">${icon('i-x')}</button>
     <div class="done">
       <span class="badge">${icon('i-check')}</span>
-      <p class="eyebrow">SOLARA / Local preview</p>
+      <p class="eyebrow">Cinexphere / Local preview</p>
       <h2 id="co-title">Preview complete.</h2>
       <p class="intro">A demonstration of your selection. No real order or reservation has been placed.</p>
       <div class="ref">
@@ -467,7 +458,7 @@ function showDone(rec, fresh = false) {
         </div>
       </div>
       <p class="fine" style="margin-top:18px">${persistent ? 'Saved in this browser. You can reopen this preview from your bag, even after a refresh.' : 'Available for this visit only.'}</p>
-      <p class="fine muted">Your name and email have not been stored or sent. No payment, shipment, subscription or account has been created.</p>
+      <p class="fine muted">Your name and email have not been stored or sent. No payment, order or account has been created.</p>
       <div class="co-foot"><span></span><button class="btn btn-light" data-continue>Continue exploring</button></div>
     </div>`;
   if ($('#checkout').hidden) {
@@ -495,7 +486,7 @@ $('#newsletter').addEventListener('submit', async e => {
   status.textContent = 'Checking email…';
   await new Promise(r => setTimeout(r, 600));
   status.classList.add('ok');
-  status.textContent = 'Preview complete. Your email has not been saved or sent; no subscription was created.';
+  status.textContent = 'Preview complete. Your email has not been saved or sent, and no booking was made.';
   input.value = '';
 });
 

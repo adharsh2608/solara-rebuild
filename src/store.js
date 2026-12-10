@@ -1,11 +1,11 @@
-import { commerce } from './content.js';
+import { commerce, finishes } from './content.js';
 
 // Bag + last demo reference persist in localStorage (falls back to memory when
 // storage is blocked, matching the original's behaviour). Names/emails entered
 // in checkout are never persisted.
 
-const BAG_KEY = 'solara.bag.v1';
-const PREVIEW_KEY = 'solara.lastPreview.v1';
+const BAG_KEY = 'cinexphere.bag.v1';
+const PREVIEW_KEY = 'cinexphere.lastPreview.v1';
 
 function storageOk() {
   try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return true; } catch { return false; }
@@ -23,9 +23,9 @@ function write(key, value) {
 
 const listeners = new Set();
 const state = {
-  bag: read(BAG_KEY, []).filter(l => l && typeof l.finish === 'string' && l.qty > 0),
+  bag: read(BAG_KEY, []).filter(l => l && finishes.some(f => f.id === l.finish) && l.qty > 0),
   lastPreview: read(PREVIEW_KEY, null),
-  selection: { finish: 'graphite-mesh', qty: 1 }, // configurator state
+  selection: { finish: finishes[0].id, qty: 1 }, // configurator state
 };
 
 function emit() { write(BAG_KEY, state.bag); listeners.forEach(fn => fn(state)); }
@@ -72,7 +72,7 @@ export const store = {
   subtotal: lines => (lines ?? state.bag).reduce((n, l) => n + l.qty * commerce.price, 0),
 
   completePreview(lines) {
-    const ref = 'SOL-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(36).padStart(2, '0')).join('').toUpperCase().slice(0, 8);
+    const ref = 'CX-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(36).padStart(2, '0')).join('').toUpperCase().slice(0, 8);
     state.lastPreview = { ref, created: new Date().toISOString(), lines: structuredClone(lines) };
     write(PREVIEW_KEY, state.lastPreview);
     emit();
