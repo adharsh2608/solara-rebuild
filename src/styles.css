@@ -230,6 +230,8 @@ html:not([data-loading]) .loader { opacity: 0; visibility: hidden; pointer-event
 /* ---------- Newsletter ---------- */
 .newsletter { padding-top: 46px; }
 .newsletter label { font-size: 12px; font-weight: 500; display: block; margin-bottom: 10px; }
+.session-ctas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; align-self: center; }
+.light .btn-text.underline { color: var(--ink-dark); }
 .nl-row { display: flex; gap: 10px; }
 .nl-row input { flex: 1; height: 52px; border-radius: 8px; border: 1px solid #a99fbe; background: #f6f1ea; padding: 0 16px; color: var(--ink-dark); }
 .nl-row input:focus { outline: 2px solid var(--violet); outline-offset: 0; }
@@ -245,7 +247,7 @@ html:not([data-loading]) .loader { opacity: 0; visibility: hidden; pointer-event
 .final-price { display: flex; align-items: baseline; gap: 22px; margin-top: 38px; }
 .final-price .eyebrow { margin: 0; font-size: 9.5px; }
 .final-price strong { font-size: 40px; font-weight: 500; letter-spacing: -.03em; }
-.final-price span:last-child { margin-left: -14px; font-size: 11px; }
+.final-price > span:last-child { margin-left: -12px; font-size: 12px; }
 .final-sel { margin-top: 22px; font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
 .final-sel a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; margin-left: 6px; }
 
@@ -408,7 +410,7 @@ strong, b { font-weight: 600; }
    around the band >= height of the "C" (~0.42 x band height). */
 .logo-img { display: block; height: auto; max-width: none; }
 .logo { padding: 0; }
-.logo .logo-img { width: 168px; }
+.logo .logo-img { width: 176px; } /* transparent wordmark, no band */
 .header-inner { height: 64px; padding-left: 16px; }
 .loader-ui .logo-img { width: 200px; }
 .footer-brand { display: grid; gap: 24px; justify-items: start; } /* gap >= C-height clear space */
@@ -438,7 +440,7 @@ strong, b { font-weight: 600; }
 .commitment p:last-child { font-size: 22px; }
   .hero-meta { display: none; }
   .stage-box .photo-badge { top: 12px; bottom: auto; }
-  .logo .logo-img { width: 160px; }
+  .logo .logo-img { width: 160px; } /* guideline minimum */
   .hero-body, .hero-labels, .hero-price { display: none; }
   .hero-ctas { margin-top: 20px; }
   .hero-stage .photo-frame { top: 128px; right: 50%; height: 36vh; transform: translateX(50%); }

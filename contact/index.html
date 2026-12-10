@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <meta name="description" content="Send Cinexphere an enquiry about stereo, home theatre, products or service." />
+  <title>Contact | Cinexphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/forms.css" />
+</head>
+<body class="subpage">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="/" aria-label="Cinexphere home"><img class="logo-img" data-logo alt="Cinexphere" width="176" height="18" /></a>
+      <nav class="nav" aria-label="Site sections">
+        <a href="/#promise">Services</a>
+        <a href="/#materials">Speakers</a>
+        <a href="/#specifications">Specifications</a>
+        <a href="/contact/" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-cta" href="/book/" data-nav="book"><span class="cta-long">Book a Listening Session</span><span class="cta-short">Book</span> <svg class="i"><use href="#i-arrow-ur"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="form-page">
+    <section class="form-hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow dot">Contact</p>
+        <h1 class="display">Send us an enquiry</h1>
+        <p class="lead">Tell us what you listen to, what you watch and the space you have.</p>
+      </div>
+    </section>
+
+    <section class="form-body">
+      <div class="wrap contact-grid">
+        <div id="enquiry">
+          <form class="xform" id="contact-form" data-form="enquiry" novalidate>
+            <p class="f-summary" id="contact-form-summary" role="alert" tabindex="-1" hidden></p>
+            <p class="f-prefill" id="prefill-note" role="status" hidden></p>
+            <fieldset class="step">
+              <legend><span class="step-no">01</span>Your enquiry</legend>
+              <div class="f-grid">
+                <div class="f-field">
+                  <label for="topic">What is it about? <span class="req">Required</span></label>
+                  <select id="topic" name="topic" required aria-describedby="topic-err">
+                    <option value="">Choose one</option>
+                    <option>General enquiry</option><option>Product enquiry</option><option>Listening session</option><option>System design</option><option>Installation</option><option>Service and support</option><option>Feedback on our service</option>
+                  </select>
+                  <p class="f-err" id="topic-err"></p>
+                </div>
+                <div class="f-field">
+                  <label for="product">Product <span class="opt">Optional</span></label>
+                  <select id="product" name="product">
+                    <option value="">Not about a specific product</option>
+                    <option value="floor-standing-speaker">Floor-standing speaker</option><option value="bookshelf-speaker">Bookshelf speaker</option><option value="integrated-amplifier">Integrated amplifier</option><option value="av-receiver">AV receiver</option>
+                  </select>
+                </div>
+              </div>
+              <div class="f-field">
+                <label for="message">Your message <span class="req">Required</span></label>
+                <textarea id="message" name="message" rows="6" required aria-describedby="message-hint message-err" placeholder="What you listen to, what you watch, and the room you have."></textarea>
+                <p class="f-hint" id="message-hint">A few sentences is plenty.</p>
+                <p class="f-err" id="message-err"></p>
+              </div>
+            </fieldset>
+            <fieldset class="step">
+              <legend><span class="step-no">02</span>Your details</legend>
+              <div class="f-grid three">
+                <div class="f-field">
+                  <label for="name">Full name <span class="req">Required</span></label>
+                  <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err" />
+                  <p class="f-err" id="name-err"></p>
+                </div>
+                <div class="f-field">
+                  <label for="email">Email <span class="req">Required</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err" />
+                  <p class="f-err" id="email-err"></p>
+                </div>
+                <div class="f-field">
+                  <label for="phone">Phone <span class="req">Required</span></label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-err" />
+                  <p class="f-err" id="phone-err"></p>
+                </div>
+              </div>
+              <label class="f-consent"><input type="checkbox" name="consent" id="consent" required aria-describedby="consent-err" /><span>I agree that Cinexphere may use these details to reply to my enquiry, as described in the <a href="/#privacy">Privacy Policy</a>.</span></label>
+              <p class="f-err" id="consent-err"></p>
+            </fieldset>
+            <div class="f-submit">
+              <button class="btn btn-light btn-lg" type="submit">Send Enquiry <svg class="i"><use href="#i-arrow-r"/></svg></button>
+            </div>
+          </form>
+          <div class="f-done" id="contact-form-done" tabindex="-1" hidden></div>
+        </div>
+
+        <aside class="contact-aside" aria-label="Quick links">
+          <h2 class="aside-h">Enquire about a product</h2>
+          <ul class="prod-list">
+            <li><div><strong>Floor-standing speaker</strong><span>Full-range towers for larger rooms.</span></div><a class="btn-text underline" href="/contact/?product=floor-standing-speaker#enquiry" aria-label="Enquire now about the floor-standing speaker">Enquire Now</a></li><li><div><strong>Bookshelf speaker</strong><span>Compact two-way speakers for stands or shelves.</span></div><a class="btn-text underline" href="/contact/?product=bookshelf-speaker#enquiry" aria-label="Enquire now about the bookshelf speaker">Enquire Now</a></li><li><div><strong>Integrated amplifier</strong><span>Stereo amplification with built-in source switching.</span></div><a class="btn-text underline" href="/contact/?product=integrated-amplifier#enquiry" aria-label="Enquire now about the integrated amplifier">Enquire Now</a></li><li><div><strong>AV receiver</strong><span>Multi-channel processing and power for home theatre.</span></div><a class="btn-text underline" href="/contact/?product=av-receiver#enquiry" aria-label="Enquire now about the av receiver">Enquire Now</a></li>
+          </ul>
+          <a class="aside-card" href="/contact/?topic=Feedback+on+our+service#enquiry"><strong>Worked with us?</strong><span>Share your experience <svg class="i"><use href="#i-arrow-r"/></svg></span></a>
+          <a class="aside-card" href="/book/"><strong>Prefer to listen first?</strong><span>Book a Listening Session <svg class="i"><use href="#i-arrow-r"/></svg></span></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="wrap">
+      <div class="row-between">
+        <div class="footer-brand"><img class="logo-img" data-logo alt="Cinexphere" width="236" height="24" /><p class="tagline">DESIGNED FOR SOUND. BUILT FOR LISTENING.</p></div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/#promise">Services</a><a href="/#materials">Speakers</a><a href="/book/">Book a Listening Session</a><a href="/contact/">Contact</a><a href="/#privacy">Privacy</a><a href="/#terms">Terms</a>
+        </nav>
+      </div>
+      <blockquote class="commitment"><p class="eyebrow muted">Our commitment</p><p>To deliver exceptional sound, professional service and lasting customer satisfaction.</p></blockquote>
+      <div class="row-between fine muted"><span>© Cinexphere</span><a href="#top">Back to top ↑</a></div>
+    </div>
+    <div class="footer-word" aria-hidden="true">SOUND</div>
+  </footer>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+  <script type="module" src="/src/forms.js"></script>
+</body>
+</html>

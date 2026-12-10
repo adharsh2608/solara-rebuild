@@ -34,8 +34,11 @@ export const productViews = [
 ];
 
 export const commerce = {
-  currency: 'USD',
-  price: 429, // PLACEHOLDER: set the real price per pair before publishing ("Honest Business").
+  currency: 'INR',
+  locale: 'en-IN', // ₹ symbol and Indian digit grouping (₹1,00,000)
+  price: 429, // PLACEHOLDER: set the real MRP per pair (in rupees) before publishing ("Honest Business").
+  priceLabel: 'MRP',
+  taxNote: 'Incl. of all taxes',
   unit: 'per pair',
   maxPerFinish: 9,
   availability: 'Prices, inclusions and timelines are confirmed in your written quote',
@@ -158,6 +161,5 @@ export const qualities = {
 export const subscribe = {
   eyebrow: 'Listening sessions',
   headline: 'Book a Listening Session',
-  body: 'Hear a system before you decide. Leave your email and we will get in touch to arrange a time.',
-  disclosure: 'This form is a preview. Your email is not saved or sent, and no booking is made.',
+  body: 'Hear a system before you decide. Choose stereo or home theatre, pick a time that suits you, and tell us a little about your room.',
 };

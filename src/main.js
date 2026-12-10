@@ -1,6 +1,6 @@
 import * as C from './content.js';
 import { PhotoViewer } from './photo-viewer.js';
-import logoUrl from './assets/cinexphere-logo.png';
+import logoUrl from './assets/cinexphere-logo-transparent.png';
 import { store, money, persistent } from './store.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -22,7 +22,7 @@ $$('[data-c]').forEach(el => {
 });
 $$('[data-price]').forEach(el => { el.textContent = money(C.commerce.price); });
 $$('[data-unit]').forEach(el => { el.textContent = C.commerce.unit; });
-// Official primary logo (white wordmark, plum X, charcoal band) from the brand guidelines PDF.
+// Cinexphere wordmark (white letters, plum X) on a transparent background, built from the brand guidelines artwork.
 $$('[data-logo]').forEach(el => { el.src = logoUrl; });
 
 $('#benefits').innerHTML = C.promise.benefits.map(b => `
@@ -297,7 +297,7 @@ function renderBag() {
           <div class="line-thumb" style="background-image:url(${C.qualities.thumb})" role="img" aria-label="${esc(C.product.name)} product reference"></div>
           <div>
             <h3>${esc(C.product.fullName)}</h3>
-            <p class="meta"><i class="swatch" style="--sw:${f.swatch}"></i>${esc(f.name)} · <span class="muted">${money(C.commerce.price)} each</span></p>
+            <p class="meta"><i class="swatch" style="--sw:${f.swatch}"></i>${esc(f.name)} · <span class="muted">MRP ${money(C.commerce.price)} ${esc(C.commerce.unit)}</span></p>
             <div class="sw-row" role="group" aria-label="Finish: ${esc(f.name)}">
               ${C.finishes.map(o => `<button data-swap="${o.id}" aria-pressed="${o.id === f.id}" aria-label="Change to ${esc(o.name)}"><i class="swatch" style="--sw:${o.swatch}"></i></button>`).join('')}
             </div>
@@ -319,8 +319,9 @@ function renderBag() {
     <p class="fine muted" style="margin:16px 0">Preview limit: ${C.commerce.maxPerFinish} pairs per finish.</p>`;
 
   foot.innerHTML = `
-    <div class="sum big"><span>Subtotal</span><strong>${money(store.subtotal())}</strong></div>
-    <div class="sum"><span>Shipping &amp; taxes</span><span>Not quoted in preview</span></div>
+    <div class="sum big"><span>Subtotal (MRP)</span><strong>${money(store.subtotal())}</strong></div>
+    <div class="sum"><span>Taxes</span><span>Included in MRP</span></div>
+    <div class="sum"><span>Shipping</span><span>Confirmed in your quote</span></div>
     <div class="sum sep"><span>Due today</span><span style="color:var(--ink)">${money(0)}</span></div>
     <button class="btn btn-light btn-block" data-checkout>Preview checkout ${icon('i-arrow-r')}</button>
     <a class="btn-text" href="#materials" data-nav>Keep exploring finishes</a>
@@ -384,11 +385,12 @@ function openCheckout(lines, source) {
           <div class="row-between"><h3>Your selection</h3><span class="pill">${n} item${n === 1 ? '' : 's'}</span></div>
           ${lines.map(l => { const f = finishById(l.finish); return `
             <div class="sum-line"><i class="swatch lg" style="--sw:${f.swatch};width:20px;height:20px"></i>
-              <div><strong>${esc(C.product.name)}</strong><p>${esc(f.name)}</p><small>Qty ${l.qty} × ${money(C.commerce.price)}</small></div>
+              <div><strong>${esc(C.product.name)}</strong><p>${esc(f.name)}</p><small>Qty ${l.qty} × ${money(C.commerce.price)} MRP</small></div>
               <strong>${money(l.qty * C.commerce.price)}</strong></div>`; }).join('')}
-          <div class="sum"><span>Product subtotal</span><span>${money(sub)}</span></div>
-          <div class="sum"><span>Shipping &amp; taxes</span><span>To be confirmed</span></div>
-          <div class="sum big"><span>Product estimate</span><strong>${money(sub)}</strong></div>
+          <div class="sum"><span>Subtotal (MRP)</span><span>${money(sub)}</span></div>
+          <div class="sum"><span>Taxes</span><span>Included in MRP</span></div>
+          <div class="sum"><span>Shipping</span><span>Confirmed in your quote</span></div>
+          <div class="sum big"><span>Total (MRP)</span><strong>${money(sub)}</strong></div>
           <div class="sum" style="border:0"><span>Due now</span><span>${money(0)}</span></div>
           <p class="fine muted">${esc(C.commerce.availability)}.</p>
         </aside>
@@ -454,7 +456,7 @@ function showDone(rec, fresh = false) {
         <div><small>Created</small><strong style="font-family:inherit;font-size:15px">${new Date(rec.created).toLocaleString()}</strong></div>
         <div style="grid-column:1/-1;font-size:12.5px;color:var(--ink-2)">
           ${rec.lines.map(l => `${esc(C.product.name)} — ${esc(finishById(l.finish).name)} × ${l.qty}`).join('<br>')}
-          <br><strong style="font-family:inherit;font-size:13px;color:var(--ink)">${n} item${n === 1 ? '' : 's'} · ${money(store.subtotal(rec.lines))} estimate · ${money(0)} due</strong>
+          <br><strong style="font-family:inherit;font-size:13px;color:var(--ink)">${n} item${n === 1 ? '' : 's'} · ${money(store.subtotal(rec.lines))} MRP · ${money(0)} due</strong>
         </div>
       </div>
       <p class="fine" style="margin-top:18px">${persistent ? 'Saved in this browser. You can reopen this preview from your bag, even after a refresh.' : 'Available for this visit only.'}</p>
@@ -471,24 +473,7 @@ function showDone(rec, fresh = false) {
 /* Newsletter preview                                                   */
 /* ------------------------------------------------------------------ */
 
-$('#newsletter').addEventListener('submit', async e => {
-  e.preventDefault();
-  const input = $('#newsletter-email');
-  const status = $('#nl-status');
-  status.className = 'nl-status';
-  if (!validEmail(input.value)) {
-    input.setAttribute('aria-invalid', 'true');
-    status.classList.add('err');
-    status.textContent = 'Enter a valid email address.';
-    return input.focus();
-  }
-  input.setAttribute('aria-invalid', 'false');
-  status.textContent = 'Checking email…';
-  await new Promise(r => setTimeout(r, 600));
-  status.classList.add('ok');
-  status.textContent = 'Preview complete. Your email has not been saved or sent, and no booking was made.';
-  input.value = '';
-});
+// The listening-session booking now lives on its own page (/book/, see src/forms.js).
 
 /* ------------------------------------------------------------------ */
 /* Scroll-linked chrome: header tone, nav state, buy bar                */
@@ -497,7 +482,7 @@ $('#newsletter').addEventListener('submit', async e => {
 const header = $('#header');
 const buybar = $('#buybar');
 const lightSecs = $$('.sec.light');
-const navLinks = $$('.nav a');
+const navLinks = $$('.nav a[href^="#"]');
 const hideBarIn = ['#materials', '#final-preorder'].map(s => $(s));
 
 function onScroll() {

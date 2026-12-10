@@ -80,4 +80,4 @@ export const store = {
   },
 };
 
-export const money = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: commerce.currency, maximumFractionDigits: 0 }).format(n);
+export const money = n => new Intl.NumberFormat(commerce.locale, { style: 'currency', currency: commerce.currency, maximumFractionDigits: 0 }).format(n);
